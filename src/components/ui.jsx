@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Loader2, Wallet, Landmark, Smartphone, PiggyBank, CreditCard, Banknote, CircleDollarSign } from 'lucide-react';
 import { formatINR } from '../lib/money.js';
 
@@ -43,7 +44,7 @@ export function IconButton({ label, icon: Icon, className, ...props }) {
 export function Field({ label, hint, error, children, className }) {
   const id = useId();
   return (
-    <div className={className}>
+    <div className={cx('min-w-0', className)}>
       {label && <label htmlFor={id} className="label">{label}</label>}
       {typeof children === 'function' ? children(id) : children}
       {error ? <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{error}</p>
@@ -69,10 +70,10 @@ export function Segmented({ value, onChange, options, className, size = 'md' }) 
         const tone = o.tone === 'income' ? 'text-emerald-700 dark:text-emerald-400' : o.tone === 'expense' ? 'text-rose-700 dark:text-rose-400' : 'text-navy-900 dark:text-white';
         return (
           <button key={o.value} role="tab" aria-selected={active} type="button" onClick={() => onChange(o.value)}
-            className={cx('flex flex-1 items-center justify-center gap-1.5 rounded-lg font-semibold whitespace-nowrap transition',
-              size === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm',
+            className={cx('flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg font-semibold whitespace-nowrap transition',
+              size === 'sm' ? 'px-1.5 py-1.5 text-xs sm:px-2.5' : 'px-2 py-2 text-sm sm:px-3',
               active ? cx('bg-white shadow-sm dark:bg-white/10', tone) : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200')}>
-            {o.icon && <o.icon className="size-4" />}{o.label}
+            {o.icon && <o.icon className="size-4 shrink-0 max-[359px]:hidden" />}<span className="truncate">{o.label}</span>
           </button>
         );
       })}
@@ -93,11 +94,13 @@ export function Modal({ open, onClose, title, subtitle, children, footer, wide }
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
   }, [open, onClose]);
   if (!open) return null;
-  return (
+  // Portal to <body>: a modal opened from inside another (animated, transformed) modal
+  // would otherwise be positioned and clipped relative to that parent instead of the screen.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 animate-fade-in bg-slate-950/50 backdrop-blur-[2px]" onClick={onClose} />
       <div ref={panel}
-        className={cx('relative flex max-h-[94dvh] w-full animate-sheet-up flex-col rounded-t-3xl bg-white shadow-2xl sm:max-h-[88vh] sm:animate-pop sm:rounded-3xl dark:bg-[#0d1630] dark:ring-1 dark:ring-white/10',
+        className={cx('relative flex max-h-[94dvh] w-full min-w-0 animate-sheet-up flex-col rounded-t-3xl bg-white shadow-2xl sm:max-h-[88vh] sm:animate-pop sm:rounded-3xl dark:bg-[#0d1630] dark:ring-1 dark:ring-white/10',
           wide ? 'sm:max-w-2xl' : 'sm:max-w-lg')}>
         <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-slate-200 sm:hidden dark:bg-white/15" />
         <div className="flex items-start justify-between gap-4 px-5 pt-3 pb-3 sm:px-6 sm:pt-5">
@@ -110,7 +113,8 @@ export function Modal({ open, onClose, title, subtitle, children, footer, wide }
         <div className="overflow-y-auto overscroll-contain px-5 pb-5 sm:px-6">{children}</div>
         {footer && <div className="pb-safe border-t border-slate-100 px-5 py-3 sm:px-6 sm:py-4 dark:border-white/5"><div className="flex gap-2">{footer}</div></div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

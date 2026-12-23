@@ -59,7 +59,7 @@ export default function Budgets() {
         <IconButton label="Next month" icon={ChevronRight} onClick={() => shift(1)} />
       </div>
       {status.length ? (
-        <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
           {status.map((b) => {
             const cat = data.maps.category.get(b.categoryId);
             const tone = b.pct > 1 ? 'red' : b.pct >= 0.8 ? 'amber' : 'green';

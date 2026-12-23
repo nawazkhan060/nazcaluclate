@@ -40,7 +40,7 @@ export default function Accounts() {
         ))}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
         {active.map((a) => <AccountCard key={a.id} account={a} stats={data.stats.get(a.id)} />)}
         <button onClick={() => setForm(true)} className="flex min-h-[200px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 text-sm font-semibold text-slate-500 transition hover:border-blue-400 hover:text-blue-600 dark:border-white/10 dark:text-slate-400">
           <Plus className="size-6" />Add a custom account
@@ -52,7 +52,7 @@ export default function Accounts() {
           <button onClick={() => setShowArchived(!showArchived)} className="text-sm font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white">
             {showArchived ? 'Hide' : 'Show'} archived accounts ({archived.length})
           </button>
-          {showArchived && <div className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">{archived.map((a) => <AccountCard key={a.id} account={a} stats={data.stats.get(a.id)} />)}</div>}
+          {showArchived && <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">{archived.map((a) => <AccountCard key={a.id} account={a} stats={data.stats.get(a.id)} />)}</div>}
         </div>
       )}
       {form && <AccountForm onClose={() => setForm(false)} />}

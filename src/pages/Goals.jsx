@@ -80,7 +80,7 @@ export default function Goals() {
     <div>
       <PageHeader title="Savings goals" subtitle="Link a goal to an account to track it from real balances." actions={<Button icon={Plus} onClick={() => setForm({})}>Add goal</Button>} />
       {data.goals.length ? (
-        <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.goals.map((g) => {
             const p = goalProgress(g, balances);
             const months = g.targetDate ? monthsUntil(g.targetDate) : null;
@@ -93,7 +93,7 @@ export default function Goals() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="truncate font-semibold">{g.name}</h3>
+                      <h3 className="min-w-0 truncate font-semibold">{g.name}</h3>
                       <div className="-mt-2 -mr-2 flex shrink-0">
                         <IconButton label="Edit goal" icon={Pencil} onClick={() => setForm(g)} />
                         <IconButton label="Delete goal" icon={Trash2} onClick={() => setDel(g)} />

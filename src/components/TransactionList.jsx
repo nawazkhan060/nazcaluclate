@@ -87,7 +87,7 @@ export default function TransactionList({ items, perspective, running, compact }
       </ul>
 
       {/* Tablets & desktop: table */}
-      <div className="hidden overflow-x-auto md:block">
+      <div className="relative hidden overflow-x-auto md:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-slate-100 text-left text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:border-white/5 dark:text-slate-400">

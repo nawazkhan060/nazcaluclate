@@ -42,7 +42,7 @@ function RuleForm({ rule, onClose }) {
     <Modal open onClose={onClose} title={rule ? 'Edit recurring item' : 'New recurring item'} subtitle="Due items appear on the dashboard for one-tap posting."
       footer={<><Button variant="secondary" className="flex-1" onClick={onClose}>Cancel</Button><Button type="submit" form="rule-form" className="flex-1" loading={busy}>Save</Button></>}>
       <form id="rule-form" onSubmit={submit} className="space-y-4">
-        <Segmented value={type} onChange={setType} options={[{ value: 'income', label: 'Recurring income', tone: 'income' }, { value: 'expense', label: 'Recurring expense', tone: 'expense' }]} />
+        <Segmented value={type} onChange={setType} options={[{ value: 'income', label: 'Income', tone: 'income' }, { value: 'expense', label: 'Expense', tone: 'expense' }]} />
         <Field label="Name">{(id) => <Input id={id} required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder={type === 'income' ? 'e.g. Shyno Tech salary' : 'e.g. Wi-Fi bill'} />}</Field>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Amount (₹)">{(id) => <Input id={id} required inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />}</Field>

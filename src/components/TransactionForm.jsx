@@ -181,7 +181,7 @@ export default function TransactionForm({ type: initialType = 'expense', tx, acc
           </Field>
         )}
 
-        <div className={cx('grid gap-4', type === 'transfer' ? 'grid-cols-1 sm:grid-cols-[1fr_auto_1fr] sm:items-end' : 'grid-cols-1 sm:grid-cols-2')}>
+        <div className={cx('grid gap-4', type === 'transfer' ? 'grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-end' : 'grid-cols-1 sm:grid-cols-2')}>
           <Field label={type === 'income' ? 'Received in account' : type === 'expense' ? 'Paying from account' : 'From account'}>
             {(id) => (
               <Select id={id} value={accountId} onChange={(e) => onAccount(e.target.value)} required>
