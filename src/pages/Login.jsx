@@ -1,69 +1,60 @@
 import { useState } from 'react';
-import { ShieldCheck, Wallet, ChartColumn, ArrowLeftRight, TriangleAlert, MailCheck } from 'lucide-react';
+import { Lock, TriangleAlert, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../store/AuthContext.jsx';
-import { Button, Field, Input, Segmented } from '../components/ui.jsx';
+import { Button } from '../components/ui.jsx';
 
+/** Private lock screen: one password, checked by Supabase Auth on the server. */
 export default function Login() {
   const auth = useAuth();
-  const [mode, setMode] = useState('signin');
-  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
+  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const [info, setInfo] = useState('');
 
   const submit = async (e) => {
-    e.preventDefault(); setErr(''); setInfo(''); setBusy(true);
+    e.preventDefault();
+    if (!password) return;
+    setErr(''); setBusy(true);
     try {
-      if (mode === 'signin') await auth.signIn(email, password);
-      else if (mode === 'signup') {
-        const res = await auth.signUp(email, password, name);
-        if (!res.session) setInfo('Check your inbox to confirm your email, then sign in.');
-      } else { await auth.resetPassword(email); setInfo('Password reset link sent. Check your email.'); }
-    } catch (e2) { setErr(e2.message); } finally { setBusy(false); }
+      await auth.unlock(password);
+    } catch (e2) {
+      setErr(e2.message);
+      setPassword('');
+    } finally { setBusy(false); }
   };
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-blue-800 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="flex items-center gap-3"><img src="/favicon.svg" alt="" className="size-10 rounded-xl" /><span className="text-xl font-extrabold">Ledgerly</span></div>
-        <div className="relative max-w-md">
-          <h1 className="text-4xl leading-tight font-extrabold tracking-tight">Every rupee, in the right account.</h1>
-          <p className="mt-4 text-navy-100">Multi-account ledger with exact balances, transfers that never inflate income, and monthly statements you can trust.</p>
-          <ul className="mt-8 space-y-3 text-sm text-navy-100">
-            {[[Wallet, 'Cash, banks, UPI and savings — each with its own balance'], [ArrowLeftRight, 'Transfers move money without counting as income or expense'],
-              [ChartColumn, 'January–December reports with opening and closing balances'], [ShieldCheck, 'Balances enforced by the database — no overspending by accident']].map(([I, t]) => (
-              <li key={t} className="flex items-center gap-3"><span className="flex size-8 items-center justify-center rounded-lg bg-white/10"><I className="size-4" /></span>{t}</li>
-            ))}
-          </ul>
-        </div>
-        <p className="text-xs text-navy-300">Secured with Supabase Auth · row-level security</p>
-      </div>
+    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-blue-800 p-5">
+      <div className="pointer-events-none absolute -top-40 -right-32 size-[30rem] rounded-full bg-blue-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-24 size-[26rem] rounded-full bg-emerald-400/10 blur-3xl" />
 
-      <div className="flex items-center justify-center p-5 sm:p-10">
-        <div className="w-full max-w-sm animate-fade-up">
-          <div className="mb-8 flex items-center gap-3 lg:hidden"><img src="/favicon.svg" alt="" className="size-10 rounded-xl" /><span className="text-xl font-extrabold">Ledgerly</span></div>
-          <h2 className="text-2xl font-bold tracking-tight">{mode === 'signin' ? 'Welcome back' : mode === 'signup' ? 'Create your account' : 'Reset password'}</h2>
-          <p className="mt-1 mb-6 text-sm text-slate-500">{mode === 'reset' ? 'We will email you a reset link.' : 'Your finances, synced securely across devices.'}</p>
-          {mode !== 'reset' && <Segmented className="mb-5" value={mode} onChange={(m) => { setMode(m); setErr(''); setInfo(''); }} options={[{ value: 'signin', label: 'Sign in' }, { value: 'signup', label: 'Sign up' }]} />}
-          <form onSubmit={submit} className="space-y-4">
-            {mode === 'signup' && <Field label="Name">{(id) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />}</Field>}
-            <Field label="Email">{(id) => <Input id={id} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />}</Field>
-            {mode !== 'reset' && <Field label="Password">{(id) => <Input id={id} type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />}</Field>}
-            {err && <p role="alert" className="flex gap-2 rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-700 dark:bg-rose-500/10 dark:text-rose-300"><TriangleAlert className="mt-0.5 size-4 shrink-0" />{err}</p>}
-            {info && <p className="flex gap-2 rounded-xl bg-emerald-50 p-3 text-sm font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"><MailCheck className="mt-0.5 size-4 shrink-0" />{info}</p>}
-            <Button type="submit" size="lg" className="w-full" loading={busy}>{mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send reset link'}</Button>
-          </form>
-          <div className="mt-4 flex justify-between text-sm">
-            <button className="font-semibold text-blue-600 hover:underline" onClick={() => setMode(mode === 'reset' ? 'signin' : 'reset')}>{mode === 'reset' ? 'Back to sign in' : 'Forgot password?'}</button>
-          </div>
-          <div className="mt-8 border-t border-slate-200 pt-5 text-center dark:border-white/10">
-            <button className="text-sm font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white" onClick={() => auth.setMode('local')}>Try it offline first (data stays in this browser) →</button>
-          </div>
+      <form onSubmit={submit} className="relative w-full max-w-sm animate-pop rounded-3xl bg-white p-7 shadow-2xl sm:p-8 dark:bg-[#0d1630] dark:ring-1 dark:ring-white/10">
+        <div className="mb-6 flex flex-col items-center text-center">
+          <img src="/favicon.svg" alt="" className="mb-4 size-14 rounded-2xl shadow-lg shadow-navy-900/30" />
+          <h1 className="text-xl font-bold tracking-tight">Ledgerly</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Enter your password to unlock</p>
         </div>
-      </div>
+
+        <label htmlFor="pw" className="sr-only">Password</label>
+        <div className="relative">
+          <Lock className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-slate-400" />
+          <input id="pw" type={show ? 'text' : 'password'} inputMode="numeric" autoComplete="current-password" autoFocus
+            value={password} onChange={(e) => { setPassword(e.target.value); setErr(''); }} placeholder="Password"
+            className="input h-14 pr-12 pl-11 text-center text-xl tracking-[0.4em] placeholder:tracking-normal" />
+          <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}
+            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-white">
+            {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+          </button>
+        </div>
+
+        {err && (
+          <p role="alert" className="mt-3 flex items-center justify-center gap-1.5 text-sm font-medium text-rose-600 dark:text-rose-400">
+            <TriangleAlert className="size-4" />{err}
+          </p>
+        )}
+
+        <Button type="submit" size="lg" className="mt-5 w-full" loading={busy} disabled={!password}>Unlock</Button>
+      </form>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import {
-  LayoutDashboard, Wallet, ArrowLeftRight, ChartColumn, Target, Repeat, Settings, Plus, Moon, Sun, Menu, X, LogOut,
+  LayoutDashboard, Wallet, ArrowLeftRight, ChartColumn, Target, Repeat, Settings, Plus, Moon, Sun, Menu, X, Lock,
   PiggyBank, ArrowDownLeft, ArrowUpRight, CloudOff,
 } from 'lucide-react';
 import { useAuth } from '../store/AuthContext.jsx';
@@ -71,10 +71,12 @@ function SideNav({ onNavigate }) {
         ) : (
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="truncate text-sm font-semibold text-white">{user?.user_metadata?.name || 'Signed in'}</div>
-              <div className="truncate text-xs text-navy-200">{user?.email}</div>
+              <div className="truncate text-sm font-semibold text-white">My Ledger</div>
+              <div className="truncate text-xs text-navy-200">{user ? 'Cloud sync on' : ''}</div>
             </div>
-            <IconButton label="Sign out" icon={LogOut} onClick={signOut} className="text-navy-200 hover:bg-white/10 hover:text-white" />
+            <button onClick={signOut} className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-navy-200 transition hover:bg-white/10 hover:text-white">
+              <Lock className="size-3.5" />Lock
+            </button>
           </div>
         )}
       </div>

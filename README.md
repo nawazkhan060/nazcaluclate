@@ -24,7 +24,7 @@ If `.env.local` has no Supabase URL, the app runs in **offline mode** and stores
    VITE_SUPABASE_URL=https://YOUR-REF.supabase.co
    VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
-4. Restart `npm run dev`, then sign up. New users get these defaults automatically:
+4. The app is **private, with one owner**. The lock screen asks only for a password, which is checked against the Supabase Auth user `owner@nazcaluclate.app` (you can change it with `VITE_OWNER_EMAIL`). Create that user once under **Authentication → Users → Add user**, tick *Auto confirm*, and set the password you want. To change the password later, edit that user in the dashboard. When the user is created, it gets these defaults automatically:
    - Accounts: Cash in Hand, Bank Account 1, Bank Account 2, UPI Account, Savings Account
    - Income sources: Shyno Tech, Convomax, Nashthetics, Extra
    - The default expense categories

@@ -3,6 +3,8 @@ import { supabase, supabaseConfigured } from '../data/supabaseClient.js';
 
 const AuthContext = createContext(null);
 const MODE_KEY = 'ledgerly:mode';
+// The one Supabase Auth user this private app unlocks.
+export const OWNER_EMAIL = import.meta.env.VITE_OWNER_EMAIL || 'owner@nazcaluclate.app';
 
 /**
  * mode: 'supabase' (cloud, signed in) or 'local' (offline demo in this browser).
@@ -29,6 +31,11 @@ export function AuthProvider({ children }) {
     setMode(m) {
       localStorage.setItem(MODE_KEY, m);
       setModeState(m);
+    },
+    /** Single-owner unlock: the password is verified by Supabase Auth (server side), never in the browser. */
+    async unlock(password) {
+      const { error } = await supabase.auth.signInWithPassword({ email: OWNER_EMAIL, password });
+      if (error) throw new Error(/invalid/i.test(error.message) ? 'Wrong password.' : error.message);
     },
     async signIn(email, password) {
       const { error } = await supabase.auth.signInWithPassword({ email, password });

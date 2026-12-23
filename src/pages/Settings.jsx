@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Sun, Moon, Monitor, Download, Upload, Sparkles, Trash2, Pencil, Archive, ArchiveRestore, Plus, Check, X, Cloud, CloudOff, LogOut, Database } from 'lucide-react';
+import { Sun, Moon, Monitor, Download, Upload, Sparkles, Trash2, Pencil, Archive, ArchiveRestore, Plus, Check, X, Cloud, CloudOff, Lock, Database } from 'lucide-react';
 import { useFinance } from '../store/FinanceContext.jsx';
 import { useUI } from '../store/UIContext.jsx';
 import { useAuth } from '../store/AuthContext.jsx';
@@ -114,9 +114,9 @@ export default function Settings() {
               <span className="flex size-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10"><Cloud className="size-5" /></span>
               <div className="min-w-0 flex-1">
                 <div className="font-semibold">Cloud sync (Supabase)</div>
-                <div className="truncate text-sm text-slate-500">{auth.user?.email}</div>
+                <div className="truncate text-sm text-slate-500">Private · protected by your password</div>
               </div>
-              <Button variant="secondary" size="sm" icon={LogOut} onClick={auth.signOut}>Sign out</Button>
+              <Button variant="secondary" size="sm" icon={Lock} onClick={auth.signOut}>Lock now</Button>
             </div>
           ) : (
             <div className="space-y-3">
