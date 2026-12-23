@@ -1,0 +1,9 @@
+{
+  "name": "Ledgerly — Personal Finance",
+  "short_name": "Ledgerly",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#0b1736",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
